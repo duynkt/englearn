@@ -1,0 +1,22 @@
+# Docker Compose dành cho SERVER (production).
+# Khác bản dev: có restart policy, không mở cổng backend ra ngoài,
+# frontend lắng nghe cổng 80 (HTTP chuẩn).
+#
+# Dùng: docker compose -f docker-compose.prod.yml up -d --build
+
+services:
+  backend:
+    build: ./server
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+    expose:
+      - "3001"           # chỉ nội bộ giữa các container
+    restart: unless-stopped   # tự bật lại nếu crash hoặc server reboot
+
+  frontend:
+    build: .
+    ports:
+      - "80:80"          # mở cổng 80 (HTTP) → người dùng vào http://IP_server
+    depends_on:
+      - backend
+    restart: unless-stopped

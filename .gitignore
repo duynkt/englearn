@@ -1,0 +1,13 @@
+# Dependencies
+node_modules
+server/node_modules
+
+# Build output
+dist
+
+# QUAN TRỌNG: không bao giờ commit file chứa API key
+.env
+
+# Khác
+.DS_Store
+*.local

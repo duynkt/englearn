@@ -1,0 +1,20 @@
+# Docker Compose: chạy cả frontend và backend bằng một lệnh.
+# Dùng: docker compose up --build
+
+services:
+  # Backend giữ API key và gọi Claude API
+  backend:
+    build: ./server
+    environment:
+      # Lấy API key từ file .env (xem .env.example). KHÔNG ghi key trực tiếp ở đây.
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+    expose:
+      - "3001"        # chỉ mở nội bộ giữa các container, không ra ngoài internet
+
+  # Frontend (Nginx phục vụ React, proxy /api sang backend)
+  frontend:
+    build: .
+    ports:
+      - "8080:80"     # mở cổng 8080 ra ngoài → mở http://localhost:8080
+    depends_on:
+      - backend
